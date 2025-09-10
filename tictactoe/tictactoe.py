@@ -3,6 +3,7 @@ Tic Tac Toe Player
 """
 
 import math
+import copy # Used for deep copy.
 
 X = "X"
 O = "O"
@@ -49,7 +50,22 @@ def result(board, action):
     """
     Returns the board that results from making move (i, j) on the board.
     """
-    raise NotImplementedError
+    row, col = action[0], action[1]
+    n = len(board)
+
+    # If action is not valid, raise exception.
+    if row >= n or col >= n:
+        raise IndexError("Index should be less than the length of the board.")
+
+    # The original board should be left unmodified due to the strategy MinMax.
+    # Make a deep copy of the original one and make some changes to it, then return it.    
+    new_board = board.deepcopy()
+    if player() == X:
+        new_board[row][col] = X
+    else:
+        new_board[row][col] = O
+    
+    return new_board
 
 
 def winner(board):
