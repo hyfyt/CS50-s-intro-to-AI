@@ -72,7 +72,12 @@ def winner(board):
     """
     Returns the winner of the game, if there is one.
     """
-    raise NotImplementedError
+    if utility(board) == 1:
+        return X
+    elif utility(board) == -1:
+        return O
+    else:
+        return None
 
 
 def terminal(board):
