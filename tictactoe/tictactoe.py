@@ -7,6 +7,7 @@ import math
 X = "X"
 O = "O"
 EMPTY = None
+current_player = None
 
 
 def initial_state():
@@ -22,7 +23,12 @@ def player(board):
     """
     Returns player who has the next turn on a board.
     """
-    raise NotImplementedError
+    # In the intial game state, X plays first.
+    if current_player is None or current_player == O:
+        current_player = X
+    else:
+        current_player = O
+    return current_player
 
 
 def actions(board):
