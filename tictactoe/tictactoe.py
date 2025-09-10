@@ -84,7 +84,12 @@ def terminal(board):
     """
     Returns True if game is over, False otherwise.
     """
-    raise NotImplementedError
+    n = len(board)
+    for i in range(n):
+        for j in range(n):
+            if board[i][j] == EMPTY:
+                return False
+    return True
 
 
 def utility(board):
