@@ -72,13 +72,22 @@ def winner(board):
     """
     Returns the winner of the game, if there is one.
     """
-    if utility(board) == 1:
-        return X
-    elif utility(board) == -1:
-        return O
-    else:
-        return None
-
+    for row in board:
+        if row[0] == row[1] == row[2] != EMPTY:
+            return row[0]
+    
+    n = len(board)
+    for j in range(n):
+        if board[0][j] == board[1][j] == board[2][j] != EMPTY:
+            return board[0][j]
+    
+    if board[0][0] == board[1][1] == board[2][2]:
+        return board[0][0]
+    
+    if board[0][2] == board[1][1] == board[2][0]:
+        return board[0][2]
+    
+    return None
 
 def terminal(board):
     """
