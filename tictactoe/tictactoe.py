@@ -35,7 +35,14 @@ def actions(board):
     """
     Returns set of all possible actions (i, j) available on the board.
     """
-    raise NotImplementedError
+    n = len(board)
+    actions = []
+
+    for i in range(n):
+        for j in range(n):
+            if board[i][j] == EMPTY:
+                actions.append((i, j))
+    return actions
 
 
 def result(board, action):
