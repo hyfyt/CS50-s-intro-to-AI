@@ -137,7 +137,7 @@ def minimax(board):
         optimal_score = -math.inf
         optimal_action = None
         for action in actions(board):
-            score = max_value(result(board, action))
+            score = min_value(result(board, action))
             if optimal_score < score:
                 optimal_score = score
                 optimal_action = action
@@ -146,7 +146,7 @@ def minimax(board):
         optimal_score = math.inf
         optimal_action = None
         for action in actions(board):
-            score = min_value(result(board, action))
+            score = max_value(result(board, action))
             if optimal_score > score:
                 optimal_score = score
                 optimal_action = action
