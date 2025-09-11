@@ -37,13 +37,13 @@ def actions(board):
     Returns set of all possible actions (i, j) available on the board.
     """
     n = len(board)
-    actions = []
+    possible_actions = set()
 
     for i in range(n):
         for j in range(n):
             if board[i][j] == EMPTY:
-                actions.append((i, j))
-    return actions
+                possible_actions.add((i, j))
+    return possible_actions
 
 
 def result(board, action):
