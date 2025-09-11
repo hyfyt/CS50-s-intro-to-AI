@@ -93,18 +93,9 @@ def terminal(board):
     """
     Returns True if game is over, False otherwise.
     """
-    # If all cells have been filled, the game is over.
-    n = len(board)
-    for i in range(n):
-        for j in range(n):
-            if board[i][j] == EMPTY:
-                return False
-    
-    # If someone has won the game, the game is also over.
-    if utility(board) == 0:
-        return False
-
-    return True
+    if winner(board) is not None:
+        return True
+    return all(cell is not EMPTY for row in board for cell in row)
 
 
 def utility(board):
