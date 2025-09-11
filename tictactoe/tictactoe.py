@@ -54,7 +54,7 @@ def result(board, action):
     n = len(board)
 
     # If action is not valid, raise exception.
-    if row >= n or col >= n or board[row][col] != EMPTY:
+    if row >= n or col >= n or board[row][col] != EMPTY or row < 0 or col < 0:
         raise IndexError("Invalid action.")
 
     # The original board should be left unmodified due to the strategy MinMax.
