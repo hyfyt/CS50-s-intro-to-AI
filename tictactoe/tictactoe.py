@@ -117,4 +117,40 @@ def minimax(board):
     """
     Returns the optimal action for the current player on the board.
     """
-    raise NotImplementedError
+    if terminal(board):
+        return None
+    
+    def max_value(board):
+        if terminal(board):
+            return utility(board)
+        val = -1
+        for action in actions(board):
+            val = max(val, min_value(result(board, action)))
+        return val
+    
+    def min_value(board):
+        if terminal(board):
+            return utility(board)
+        val = 1
+        for action in actions(board):
+            val = min(val, max_value(result(board, action)))
+        return val
+
+    if player(board) == X:
+        optimal_score = -1
+        optimal_action = []
+        for action in actions(board):
+            score = max_value(result(board, action))
+            if optimal_score < score:
+                optimal_score = score
+                optimal_action = action
+        return optimal_action
+    else:
+        optimal_score = 1
+        optimal_action = []
+        for action in actions(board):
+            score = min_value(result(board, action))
+            if optimal_score > score:
+                optimal_score = score
+                optimal_action = action
+        return optimal_action
