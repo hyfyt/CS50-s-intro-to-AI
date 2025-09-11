@@ -120,7 +120,7 @@ def minimax(board):
     def max_value(board):
         if terminal(board):
             return utility(board)
-        val = -1
+        val = -math.inf
         for action in actions(board):
             val = max(val, min_value(result(board, action)))
         return val
@@ -128,7 +128,7 @@ def minimax(board):
     def min_value(board):
         if terminal(board):
             return utility(board)
-        val = 1
+        val = math.inf
         for action in actions(board):
             val = min(val, max_value(result(board, action)))
         return val
