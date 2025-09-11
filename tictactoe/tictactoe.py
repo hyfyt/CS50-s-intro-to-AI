@@ -143,8 +143,8 @@ def minimax(board):
         return val
 
     if player(board) == X:
-        optimal_score = -1
-        optimal_action = []
+        optimal_score = -math.inf
+        optimal_action = None
         for action in actions(board):
             score = max_value(result(board, action))
             if optimal_score < score:
@@ -152,8 +152,8 @@ def minimax(board):
                 optimal_action = action
         return optimal_action
     else:
-        optimal_score = 1
-        optimal_action = []
+        optimal_score = math.inf
+        optimal_action = None
         for action in actions(board):
             score = min_value(result(board, action))
             if optimal_score > score:
