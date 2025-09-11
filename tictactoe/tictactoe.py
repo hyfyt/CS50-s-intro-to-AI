@@ -54,13 +54,13 @@ def result(board, action):
     n = len(board)
 
     # If action is not valid, raise exception.
-    if row >= n or col >= n:
-        raise IndexError("Index should be less than the length of the board.")
+    if row >= n or col >= n or board[row][col] != EMPTY:
+        raise IndexError("Invalid action.")
 
     # The original board should be left unmodified due to the strategy MinMax.
     # Make a deep copy of the original one and make some changes to it, then return it.    
-    new_board = board.deepcopy()
-    if player() == X:
+    new_board = copy.deepcopy(board)
+    if player(board) == X:
         new_board[row][col] = X
     else:
         new_board[row][col] = O
