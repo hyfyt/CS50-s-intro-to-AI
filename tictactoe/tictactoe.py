@@ -8,7 +8,6 @@ import copy # Used for deep copy.
 X = "X"
 O = "O"
 EMPTY = None
-current_player = None
 
 
 def initial_state():
@@ -25,11 +24,12 @@ def player(board):
     Returns player who has the next turn on a board.
     """
     # In the intial game state, X plays first.
-    if current_player is None or current_player == O:
-        current_player = X
-    else:
-        current_player = O
-    return current_player
+    x_cnt = sum(row.count(X) for row in board)
+    o_cnt = sum(row.count(O) for row in board)
+
+    if x_cnt <= o_cnt:
+        return X
+    return O
 
 
 def actions(board):
