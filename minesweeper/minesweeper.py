@@ -189,7 +189,59 @@ class MinesweeperAI():
             5) add any new sentences to the AI's knowledge base
                if they can be inferred from existing knowledge
         """
-        raise NotImplementedError
+        # Mark the cell as one of the moves made in game.
+        self.moves_made.add(cell)
+
+        # Mark the cell as safe, and update any sentence that contains cell.
+        self.mark_safe(cell)
+
+        # Add a new sentence into AI's knowledge base system.
+        neighbors = set()
+        for i in range(cell[0] - 1, cell[0] + 2):
+            for j in range(cell[1] - 1, cell[1] + 2):
+                if (i, j) == cell:
+                    continue
+                    
+                if 0 <= i < self.height and 0 <= j < self.width:
+                    if (i, j) in self.mines or (i, j) in self.safes:
+                        continue
+                    neighbors.add((i, j))
+        
+        new_sentence = Sentence(neighbors, count)
+        if new_sentence not in self.knowledge:
+            self.knowledge.append(new_sentence)
+
+        changed = True
+        while changed:
+            changed = False
+
+            # Based on given knowledge base system, find out if any cell can be marked as safe or mine.
+            known_safes, known_mines = set(), set()
+            for sentence in self.knowledge:
+                known_safes |= sentence.known_safes()
+                known_mines |= sentence.known_mines()
+            for cell in known_safes:
+                if cell not in self.safes:
+                    self.mark_safe(cell)
+                    changed = True
+            for cell in known_mines:
+                if cell not in self.mines:
+                    self.mark_mine(cell)
+                    changed = True
+
+            # Inferrence based on knowledge base system if subset exists.
+            for s1 in self.knowledge:
+                for s2 in self.knowledge:
+                    if s1 == s2:
+                        continue
+
+                    if s1.cells.issubset(s2.cells):
+                        new_cells = s2.cells - s1.cells
+                        new_count = s2.count - s1.count
+                        inferred = Sentence(new_cells, new_count)
+                        if inferred not in self.knowledge:
+                            self.knowledge.append(inferred)
+                            changed = True
 
     def make_safe_move(self):
         """
